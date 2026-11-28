@@ -5,12 +5,14 @@ export class LoginPage {
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly submitButton: Locator;
+  readonly toast: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.emailInput = page.locator('#loginEmail');
     this.passwordInput = page.locator('#loginPassword');
     this.submitButton = page.locator('form button[type="submit"]');
+    this.toast = page.locator('#toast');
   }
 
   async open() {
