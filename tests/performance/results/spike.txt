@@ -1,0 +1,130 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: tests/performance/k6-spike.ts
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 55s max duration (incl. graceful stop):
+              * default: Up to 50 looping VUs for 25s over 4 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+running (01.0s), 01/50 VUs, 0 complete and 0 interrupted iterations
+default   [   4% ] 01/50 VUs  01.0s/25.0s
+
+running (02.0s), 02/50 VUs, 1 complete and 0 interrupted iterations
+default   [   8% ] 02/50 VUs  02.0s/25.0s
+
+running (03.0s), 03/50 VUs, 3 complete and 0 interrupted iterations
+default   [  12% ] 03/50 VUs  03.0s/25.0s
+
+running (04.0s), 04/50 VUs, 6 complete and 0 interrupted iterations
+default   [  16% ] 04/50 VUs  04.0s/25.0s
+
+running (05.0s), 04/50 VUs, 10 complete and 0 interrupted iterations
+default   [  20% ] 04/50 VUs  05.0s/25.0s
+
+running (06.0s), 13/50 VUs, 14 complete and 0 interrupted iterations
+default   [  24% ] 13/50 VUs  06.0s/25.0s
+
+running (07.0s), 22/50 VUs, 27 complete and 0 interrupted iterations
+default   [  28% ] 22/50 VUs  07.0s/25.0s
+
+running (08.0s), 31/50 VUs, 49 complete and 0 interrupted iterations
+default   [  32% ] 31/50 VUs  08.0s/25.0s
+
+running (09.0s), 40/50 VUs, 80 complete and 0 interrupted iterations
+default   [  36% ] 40/50 VUs  09.0s/25.0s
+
+running (10.0s), 49/50 VUs, 120 complete and 0 interrupted iterations
+default   [  40% ] 49/50 VUs  10.0s/25.0s
+
+running (11.0s), 50/50 VUs, 169 complete and 0 interrupted iterations
+default   [  44% ] 50/50 VUs  11.0s/25.0s
+
+running (12.0s), 50/50 VUs, 219 complete and 0 interrupted iterations
+default   [  48% ] 50/50 VUs  12.0s/25.0s
+
+running (13.0s), 50/50 VUs, 269 complete and 0 interrupted iterations
+default   [  52% ] 50/50 VUs  13.0s/25.0s
+
+running (14.0s), 50/50 VUs, 319 complete and 0 interrupted iterations
+default   [  56% ] 50/50 VUs  14.0s/25.0s
+
+running (15.0s), 50/50 VUs, 369 complete and 0 interrupted iterations
+default   [  60% ] 50/50 VUs  15.0s/25.0s
+
+running (16.0s), 50/50 VUs, 419 complete and 0 interrupted iterations
+default   [  64% ] 50/50 VUs  16.0s/25.0s
+
+running (17.0s), 50/50 VUs, 469 complete and 0 interrupted iterations
+default   [  68% ] 50/50 VUs  17.0s/25.0s
+
+running (18.0s), 50/50 VUs, 519 complete and 0 interrupted iterations
+default   [  72% ] 50/50 VUs  18.0s/25.0s
+
+running (19.0s), 50/50 VUs, 569 complete and 0 interrupted iterations
+default   [  76% ] 50/50 VUs  19.0s/25.0s
+
+running (20.0s), 50/50 VUs, 618 complete and 0 interrupted iterations
+default   [  80% ] 50/50 VUs  20.0s/25.0s
+
+running (21.0s), 47/50 VUs, 664 complete and 0 interrupted iterations
+default   [  84% ] 47/50 VUs  21.0s/25.0s
+
+running (22.0s), 36/50 VUs, 711 complete and 0 interrupted iterations
+default   [  88% ] 36/50 VUs  22.0s/25.0s
+
+running (23.0s), 26/50 VUs, 747 complete and 0 interrupted iterations
+default   [  92% ] 26/50 VUs  23.0s/25.0s
+
+running (24.0s), 16/50 VUs, 773 complete and 0 interrupted iterations
+default   [  96% ] 16/50 VUs  24.0s/25.0s
+
+running (25.0s), 06/50 VUs, 789 complete and 0 interrupted iterations
+default   [ 100% ] 06/50 VUs  25.0s/25.0s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(99)<2000' p(99)=11.41ms
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 795     31.033516/s
+    checks_succeeded...: 100.00% 795 out of 795
+    checks_failed......: 0.00%   0 out of 795
+
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=4.83ms min=1.75ms med=4.11ms max=120.17ms p(90)=5.45ms p(95)=5.88ms
+      { expected_response:true }...: avg=4.83ms min=1.75ms med=4.11ms max=120.17ms p(90)=5.45ms p(95)=5.88ms
+    http_req_failed................: 0.00%  0 out of 795
+    http_reqs......................: 795    31.033516/s
+
+    EXECUTION
+    iteration_duration.............: avg=1s     min=1s     med=1s     max=1.12s    p(90)=1s     p(95)=1s    
+    iterations.....................: 795    31.033516/s
+    vus............................: 6      min=1        max=50
+    vus_max........................: 50     min=50       max=50
+
+    NETWORK
+    data_received..................: 3.9 MB 154 kB/s
+    data_sent......................: 62 kB  2.4 kB/s
+
+
+
+
+running (25.6s), 00/50 VUs, 795 complete and 0 interrupted iterations
+default ✓ [ 100% ] 00/50 VUs  25s
