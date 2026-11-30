@@ -1,27 +1,25 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { DashboardPage } from '../pages/DashboardPage';
+import { test, expect } from '../fixtures/auth';
 
-test('job seeker logs in and sees the dashboard', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-  const dashboardPage = new DashboardPage(page);
-   await loginPage.open();
-  await loginPage.enterEmail('ram@gmail.com');
-  await loginPage.enterPassword('Test@123');
-  await loginPage.submit();
-
+test('TC_UI_04 job seeker logs in and sees the dashboard', async ({ loginPage, dashboardPage }) => {
+  await loginPage.open();
+  await loginPage.login('ram@gmail.com', 'Test@123');
+  await loginPage.expectToast('Welcome, Ram Maharjan!');
   await expect(dashboardPage.heading).toHaveText('Dashboard - Ram Maharjan');
+  await expect(loginPage.navUserLabel).toHaveText('Ram Maharjan (jobseeker)');
 });
 
-test('wrong password shows an error and no dashboard', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-  const dashboardPage = new DashboardPage(page);
-
+test('TC_UI_05 wrong password shows an error and no dashboard', async ({ loginPage, dashboardPage }) => {
   await loginPage.open();
-  await loginPage.enterEmail('ram@gmail.com');
-  await loginPage.enterPassword('arpana');
-  await loginPage.submit();
-
-  await expect(loginPage.toast).toHaveText('Invalid email or password');
+  await loginPage.login('ram@gmail.com', 'Wrong@123');
+  await loginPage.expectToast('Invalid email or password');
   await expect(dashboardPage.heading).not.toBeVisible();
+  await expect(loginPage.heading).toBeVisible();
+});
+
+test('TC_UI_06 logout shows guest menu and clears the session', async ({ newJobseeker, loginAs, homePage }) => {
+  await loginAs(newJobseeker);
+  await homePage.logout();
+  await homePage.expectToast('Logged out');
+  await expect(homePage.navLoginLink).toBeVisible();
+  expect(await homePage.getStoredSession()).toBeNull();
 });
