@@ -26,13 +26,13 @@ test('TC_A11Y_02 login form fields and button are properly labelled', async ({ l
 
 
 
-test('TC_A11Y_04 search box has a proper label (not only a placeholder)', async ({ homePage }) => {
+test('TC_A11Y_03 search box has a proper label (not only a placeholder)', async ({ homePage }) => {
   test.info().annotations.push({ type: 'bug', description: 'BUG-15: WCAG 2.1 AA violations (contrast, labels, alt text)' });
   await homePage.open();
   await expect(homePage.searchInput).toHaveAttribute('aria-label', /.+/);
 });
 
-test('TC_A11Y_06 a job card opens with the Enter key (keyboard users)', async ({ homePage, jobModal, page }) => {
+test('TC_A11Y_04 a job card opens with the Enter key (keyboard users)', async ({ homePage, jobModal, page }) => {
   test.info().annotations.push({ type: 'bug', description: 'BUG-16: job cards cannot be opened with the keyboard' });
   await homePage.open();
   await homePage.jobCards.first().focus();

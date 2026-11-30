@@ -6,7 +6,6 @@ import { HomePage } from '../pages/HomePage';
 import { DashboardPage } from '../pages/DashboardPage';
 import { JobModal } from '../pages/JobModal';
 
-// Your original function: logs in through the API and returns the token
 async function getToken(request: APIRequestContext, email: string, password: string): Promise<string> {
   const response = await request.post('/api/auth/login', { data: { email, password } });
   expect(response.status()).toBe(200);
@@ -37,7 +36,6 @@ export const test = base.extend<Fixtures>({
   newJobseeker: async ({ request }, use) => use(await createUser(request, 'jobseeker')),
   newEmployer: async ({ request }, use) => use(await createUser(request, 'employer')),
 
-  // Fast login for tests that are NOT about the login form
   loginAs: async ({ page }, use) => {
     await use(async (user) => {
       await page.addInitScript((session) => {

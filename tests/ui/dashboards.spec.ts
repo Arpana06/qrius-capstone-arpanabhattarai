@@ -10,7 +10,7 @@ async function employerWithApplicant(request: APIRequestContext) {
   return { employer, seeker, job };
 }
 
-test('TC_UI_19 employer posts a new job', async ({ request, loginAs, dashboardPage }) => {
+test('TC_UI_13 employer posts a new job', async ({ request, loginAs, dashboardPage }) => {
   const { employer } = await employerWithApplicant(request);
   const title = `test_arpana_job_${uid()}`;
   await loginAs(employer);
@@ -25,7 +25,7 @@ test('TC_UI_19 employer posts a new job', async ({ request, loginAs, dashboardPa
   await expect(dashboardPage.postingRow(title)).toBeVisible();
 });
 
-test('TC_UI_23 employer still sees a closed job in My Job Postings', async ({ request, loginAs, dashboardPage }) => {
+test('TC_UI_14 employer still sees a closed job in My Job Postings', async ({ request, loginAs, dashboardPage }) => {
   test.info().annotations.push({ type: 'bug', description: 'BUG-xx: closed/draft jobs hidden from employer dashboard' });
   const { employer } = await employerWithApplicant(request);
   const closedJob = await createJob(request, employer.token, { status: 'closed' });
@@ -34,14 +34,14 @@ test('TC_UI_23 employer still sees a closed job in My Job Postings', async ({ re
   await expect(dashboardPage.postingRow(closedJob.title)).toBeVisible();
 });
 
-test('TC_UI_24 new jobseeker sees "No applications yet"', async ({ newJobseeker, loginAs, dashboardPage }) => {
+test('TC_UI_15 new jobseeker sees "No applications yet"', async ({ newJobseeker, loginAs, dashboardPage }) => {
   test.info().annotations.push({ type: 'bug', description: 'BUG-xx: dashboard fails for users with 0 applications' });
   await loginAs(newJobseeker);
   await dashboardPage.open();
   await expect(dashboardPage.noApplicationsMessage).toBeVisible();
 });
 
-test('TC_UI_26 admin deactivates a user', async ({ request, newJobseeker, loginAs, dashboardPage }) => {
+test('TC_UI_16 admin deactivates a user', async ({ request, newJobseeker, loginAs, dashboardPage }) => {
   const admin = await loginUser(request, 'admin@daihireme.com', 'Test@123');
   await loginAs(admin);
   await dashboardPage.open();

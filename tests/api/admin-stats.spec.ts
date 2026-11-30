@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures/auth';
 
-test('TC_API_25 admin lists users by role; a jobseeker gets 403', async ({ request, adminToken, jobseekerToken }) => {
+test('TC_API_20 admin lists users by role; a jobseeker gets 403', async ({ request, adminToken, jobseekerToken }) => {
   const res = await request.get('/api/users', {
     headers: { Authorization: `Bearer ${adminToken}` },
     params: { role: 'employer' },

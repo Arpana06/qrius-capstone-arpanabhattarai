@@ -3,7 +3,7 @@ import { createJob, applyToJob } from '../fixtures/test-data';
 
 const auth = (token: string) => ({ Authorization: `Bearer ${token}` });
 
-test('TC_API_20 jobseeker applies to an open job (201, pending)', async ({ request, newEmployer, newJobseeker }) => {
+test('TC_API_16 jobseeker applies to an open job (201, pending)', async ({ request, newEmployer, newJobseeker }) => {
   const job = await createJob(request, newEmployer.token);
   const res = await request.post('/api/applications', {
     headers: auth(newJobseeker.token),
@@ -13,7 +13,7 @@ test('TC_API_20 jobseeker applies to an open job (201, pending)', async ({ reque
   expect((await res.json()).application).toMatchObject({ job_id: job.id, applicant_id: newJobseeker.id, status: 'pending' });
 });
 
-test('TC_API_21 applying twice gives 409; a closed job gives 404', async ({ request, newEmployer, newJobseeker }) => {
+test('TC_API_17 applying twice gives 409; a closed job gives 404', async ({ request, newEmployer, newJobseeker }) => {
   const job = await createJob(request, newEmployer.token);
   await applyToJob(request, newJobseeker.token, job.id);
   const again = await request.post('/api/applications', { headers: auth(newJobseeker.token), data: { job_id: job.id } });
@@ -22,7 +22,7 @@ test('TC_API_21 applying twice gives 409; a closed job gives 404', async ({ requ
   expect(closed.status()).toBe(404);
 });
 
-test('TC_API_22 job owner changes application status; invalid status is 400', async ({ request, newEmployer, newJobseeker }) => {
+test('TC_API_18 job owner changes application status; invalid status is 400', async ({ request, newEmployer, newJobseeker }) => {
   const job = await createJob(request, newEmployer.token);
   const app = await applyToJob(request, newJobseeker.token, job.id);
   const ok = await request.put(`/api/applications/${app.id}`, { headers: auth(newEmployer.token), data: { status: 'shortlisted' } });
@@ -32,7 +32,7 @@ test('TC_API_22 job owner changes application status; invalid status is 400', as
   expect(bad.status()).toBe(400);
 });
 
-test('TC_API_23 application list returns a numeric total', async ({ request, jobseekerToken }) => {
+test('TC_API_19 application list returns a numeric total', async ({ request, jobseekerToken }) => {
   test.info().annotations.push({ type: 'bug', description: 'BUG-04: applications total is null / 500 when empty' });
   const body = await (await request.get('/api/applications', { headers: auth(jobseekerToken) })).json();
   expect(typeof body.total).toBe('number');
