@@ -101,5 +101,10 @@ export class HomePage extends BasePage {
   async openJob(title: string) {
     await this.jobCards.filter({ hasText: title }).first().click();
     await expect(this.page.locator('#jobModal')).toBeVisible();
+ 
+}
+  async searchWithEnter(term: string) {
+    await this.searchInput.fill(term);
+    await this.searchInput.press('Enter');
   }
 }

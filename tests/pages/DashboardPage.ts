@@ -51,13 +51,10 @@ export class DashboardPage extends BasePage {
     await expect(this.heading).toBeVisible();
     await expect(this.content.locator('.loading')).toHaveCount(0);
   }
-
-  // ----- jobseeker -----
   myApplicationRow(jobTitle: string) {
     return this.myApplicationRows.filter({ hasText: jobTitle });
   }
 
-  // ----- employer -----
   postingRow(jobTitle: string) {
     return this.postingsCard.locator('tbody tr').filter({ hasText: jobTitle });
   }
@@ -74,8 +71,6 @@ export class DashboardPage extends BasePage {
   async setApplicationStatus(applicantName: string, status: string) {
     await this.receivedCard.getByLabel(`Update status for ${applicantName}`).selectOption(status);
   }
-
-  // ----- admin -----
   userRow(email: string) {
     return this.userRows.filter({ hasText: email });
   }
@@ -86,5 +81,14 @@ export class DashboardPage extends BasePage {
   async headingCount(card: Locator): Promise<string> {
     const text = await card.locator('h3').first().innerText();
     return /\(([^)]*)\)/.exec(text)?.[1] ?? '';
+  }
+  myApplicationStatus(jobTitle: string) {
+    return this.myApplicationRow(jobTitle).locator('.status-badge');
+  }
+  receivedStatus(applicantName: string) {
+    return this.receivedRow(applicantName).locator('.status-badge');
+  }
+  userStatus(email: string) {
+    return this.userRow(email).locator('.status-badge');
   }
 }

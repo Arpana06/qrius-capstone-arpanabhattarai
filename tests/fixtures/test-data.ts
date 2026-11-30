@@ -1,12 +1,9 @@
 import { APIRequestContext, expect } from '@playwright/test';
 
 const PREFIX = process.env.TEST_DATA_PREFIX || 'test_arpana_';
-
-/** Unique id, e.g. "lq3x9a4f2c" */
 export function uid(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 }
-
 export interface TestUser {
   id: number;
   fullName: string;
@@ -68,4 +65,10 @@ export async function applyToJob(request: APIRequestContext, token: string, jobI
   });
   expect(res.status(), await res.text()).toBe(201);
   return (await res.json()).application;
+}
+export async function loginUser(request: APIRequestContext, email: string, password: string) {
+  const res = await request.post('/api/auth/login', { data: { email, password } });
+  expect(res.status()).toBe(200);
+  const body = await res.json();
+  return { sessionUser: body.user, token: body.token };
 }
