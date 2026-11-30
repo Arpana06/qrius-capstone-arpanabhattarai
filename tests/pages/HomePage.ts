@@ -107,4 +107,5 @@ export class HomePage extends BasePage {
     await this.searchInput.fill(term);
     await this.searchInput.press('Enter');
   }
+  get searchBar() { return this.page.locator('.search-bar'); }
 }

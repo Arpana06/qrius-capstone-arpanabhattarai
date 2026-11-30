@@ -71,3 +71,23 @@ test('TC_DB_07 an employer sees exactly the applications the database holds for 
   )).map((r) => r.id).sort();
   expect(apiIds).toEqual(dbIds);
 });
+test('TC_DB_08 only one account exists per email, ignoring upper/lower case', async ({ request, newJobseeker }) => {
+  test.info().annotations.push({ type: 'bug', description: 'BUG-07: email uniqueness is case-sensitive' });
+  await request.post('/api/auth/register', {
+    data: { full_name: 'test_arpana copy', email: newJobseeker.email.toUpperCase(), password: 'Test@123', role: 'jobseeker' },
+  });
+  const rows = await query('SELECT id FROM users WHERE LOWER(email) = LOWER($1)', [newJobseeker.email]);
+  expect(rows).toHaveLength(1);
+});
+
+test('TC_DB_09 a user who signs up through the website is saved correctly in the database', async ({ registerPage }) => {
+  const email = `test_arpana_uidb_${Date.now()}@example.com`;
+  await registerPage.open();
+  await registerPage.register({ fullName: 'test_arpana UI to DB', email, password: 'Test@123', role: 'employer', company: 'test_arpana_co' });
+  await registerPage.expectToast('Account created!');
+
+  const rows = await query('SELECT full_name, role, company, is_active, password FROM users WHERE email = $1', [email]);
+  expect(rows).toHaveLength(1);
+  expect(rows[0]).toMatchObject({ full_name: 'test_arpana UI to DB', role: 'employer', company: 'test_arpana_co', is_active: true });
+  expect(rows[0].password).toMatch(/^\$2[aby]\$10\$/);
+});

@@ -31,4 +31,12 @@ export class LoginPage extends BasePage {
     await this.enterPassword(password);
     await this.submit();
   }
+  static readonly FORM = '.auth-container form';
+
+  async emailValidity() {
+    return this.emailInput.evaluate((el) => {
+      const v = (el as HTMLInputElement).validity;
+      return { valueMissing: v.valueMissing, typeMismatch: v.typeMismatch };
+    });
+  }
 }

@@ -56,4 +56,23 @@ test('TC_API_15 a non-numeric job id returns 400 or 404, not 500', async ({ requ
   test.info().annotations.push({ type: 'bug', description: 'BUG-06: invalid input returns 500 Internal server error' });
   const res = await request.get('/api/jobs/abc');
   expect([400, 404]).toContain(res.status());
+test('TC_API_10 sorting by salary high and low orders the jobs correctly', async ({ request }) => {
+  const high = (await (await request.get('/api/jobs', { params: { sort: 'salary_high', limit: 50 } })).json())
+    .jobs.map((j: { salary_max: number | null }) => j.salary_max).filter((s: number | null) => s !== null);
+  expect(high).toEqual([...high].sort((a: number, b: number) => b - a));
+
+  const low = (await (await request.get('/api/jobs', { params: { sort: 'salary_low', limit: 50 } })).json())
+    .jobs.map((j: { salary_min: number | null }) => j.salary_min).filter((s: number | null) => s !== null);
+  expect(low).toEqual([...low].sort((a: number, b: number) => a - b));
+});
+
+test('TC_API_21 page 1 and page 2 return different jobs; a page past the end is empty', async ({ request }) => {
+  const page1 = (await (await request.get('/api/jobs', { params: { page: 1, limit: 3 } })).json()).jobs;
+  const page2 = (await (await request.get('/api/jobs', { params: { page: 2, limit: 3 } })).json()).jobs;
+  expect(page1).toHaveLength(3);
+  const ids1 = page1.map((j: { id: number }) => j.id);
+  for (const job of page2) expect(ids1).not.toContain(job.id);
+  const beyond = (await (await request.get('/api/jobs', { params: { page: 999, limit: 3 } })).json()).jobs;
+  expect(beyond).toEqual([]);
+});
 });

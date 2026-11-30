@@ -38,3 +38,32 @@ BUG-03	Medium	employers can't reopen or edit closed jobs
 BUG-04	High	every new user's dashboard is broken, and new employers can't post a job
 BUG-05	Low	data quality
 BUG-06	Medium	server errors instead of proper validation
+
+
+Test       :   TC_UI_20
+Bug ID     :   BUG-18
+Severity   :   Low
+Description:   Logged-in navigation bar is wider than a mobile screen
+Steps      :   1. Set screen to 375 x 667  2. Log in as ram@gmail.com  3. Open the home page
+Expected   :   Menu wraps or collapses; no sideways scrolling; Logout visible
+Actual     :   Page scrolls sideways; menu items run off the right edge
+Note       :   Checked with a normal user name and seed jobs only, so the cause is the navbar itself
+
+
+<!-- // http_req_failed................: 0.00%  0 out of 795
+ HTTP
+    http_req_duration..............: avg=4.83ms min=1.75ms med=4.11ms max=120.17ms p(90)=5.45ms p(95)=5.88ms
+      { expected_response:true }...: avg=4.83ms min=1.75ms med=4.11ms max=120.17ms p(90)=5.45ms p(95)=5.88ms
+    http_req_failed................: 0.00%  0 out of 795
+    http_reqs......................: 795    31.033516/s
+
+
+
+
+HTTP(jobs load )
+    http_req_duration..............: avg=4.74ms min=2.63ms med=4.11ms max=107.1ms p(90)=4.79ms p(95)=5.06ms
+      { expected_response:true }...: avg=4.74ms min=2.63ms med=4.11ms max=107.1ms p(90)=4.79ms p(95)=5.06ms
+    http_req_failed................: 0.00%  0 out of 189
+    http_reqs......................: 189    8.965676/s
+  http_req_duration
+    ✓ 'p(95)<500' p(95)=5.06ms -->

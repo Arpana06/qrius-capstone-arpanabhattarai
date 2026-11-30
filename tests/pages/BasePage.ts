@@ -35,4 +35,10 @@ export class BasePage {
     const raw = await this.page.evaluate(() => localStorage.getItem('dhm_session'));
     return raw ? JSON.parse(raw) : null;
   }
+    get navBar() { return this.page.locator('nav.navbar'); }
+  get mainArea() { return this.page.locator('main#app'); }
+
+  async hasHorizontalScroll(): Promise<boolean> {
+    return this.page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+  }
 }

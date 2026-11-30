@@ -50,3 +50,9 @@ test('TC_SEC_06 login does not reveal that an account is deactivated without the
   const res = await request.post('/api/auth/login', { data: { email: newJobseeker.email, password: 'Wrong-Password-1' } });
   expect(res.status()).toBe(401);
 });
+test('TC_SEC_13 an expired token is rejected', async ({ request }) => {
+  const expired = makeToken({ id: 6, email: 'ram@gmail.com', role: 'jobseeker' }, 'dai-hire-me-capstone-secret-2026', -3600);
+  const res = await request.get('/api/auth/me', { headers: auth(expired) });
+  expect(res.status()).toBe(403);
+  expect((await res.json()).error).toBe('Invalid or expired token');
+});

@@ -32,4 +32,10 @@ export class JobModal {
   async close() {
     await this.closeButton.click();
   }
+  static readonly SELECTOR = '#jobModal';
+
+  async headingLevels(): Promise<number[]> {
+    return this.page.locator('#modalContent').locator('h1, h2, h3, h4, h5, h6')
+      .evaluateAll((els) => els.map((e) => Number(e.tagName.substring(1))));
+  }
 }
