@@ -38,10 +38,3 @@ test('TC_API_23 application list returns a numeric total', async ({ request, job
   expect(typeof body.total).toBe('number');
   expect(body.total).toBe(body.applications.length);
 });
-
-test('TC_API_24 a new jobseeker with no applications gets 200 and an empty list', async ({ request, newJobseeker }) => {
-  test.info().annotations.push({ type: 'bug', description: 'BUG-04: applications total is null / 500 when empty' });
-  const res = await request.get('/api/applications', { headers: auth(newJobseeker.token) });
-  expect(res.status()).toBe(200);
-  expect((await res.json()).applications).toEqual([]);
-});

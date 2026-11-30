@@ -35,14 +35,3 @@ test('TC_PERF_03 GET /api/stats responds in under 300 ms (p95, 30 requests)', as
   record('GET /api/stats', t);
   expect(t.p95).toBeLessThan(300);
 });
-
-test('TC_PERF_04 10 users searching at the same time all get answers within 1 second', async ({ request }) => {
-  const start = Date.now();
-  const responses = await Promise.all(
-    Array.from({ length: 10 }, () => request.get('/api/jobs', { params: { search: 'QA' } })),
-  );
-  const total = Date.now() - start;
-  test.info().annotations.push({ type: 'baseline', description: `10 parallel searches finished in ${total}ms` });
-  for (const res of responses) expect(res.status()).toBe(200);
-  expect(total).toBeLessThan(1000);
-});

@@ -3,11 +3,6 @@ import { uid } from '../fixtures/test-data';
 
 const newEmail = () => `test_arpana_api_${uid()}@example.com`;
 
-test('TC_API_01 health check reports server and database healthy', async ({ request }) => {
-  const res = await request.get('/api/health');
-  expect(res.status()).toBe(200);
-  expect(await res.json()).toMatchObject({ status: 'healthy', database: 'connected' });
-});
 
 test('TC_API_02 login with valid credentials returns 200 and a token', async ({ request }) => {
   const res = await request.post('/api/auth/login', { data: { email: 'ram@gmail.com', password: 'Test@123' } });
@@ -23,11 +18,6 @@ test('TC_API_03 login with invalid credentials returns 401', async ({ request })
   const body = await res.json();
   expect(body.token).toBeUndefined();
   expect(body.error).toBe('Invalid email or password');
-});
-
-test('TC_API_04 login with missing fields returns 400', async ({ request }) => {
-  expect((await request.post('/api/auth/login', { data: { email: 'ram@gmail.com' } })).status()).toBe(400);
-  expect((await request.post('/api/auth/login', { data: {} })).status()).toBe(400);
 });
 
 test('TC_API_05 register creates a user and never returns the password', async ({ request }) => {

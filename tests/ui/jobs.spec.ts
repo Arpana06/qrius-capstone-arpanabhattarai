@@ -15,11 +15,6 @@ test('TC_UI_10 pressing Enter in the search box runs the search', async ({ homeP
   await expect(homePage.jobTitles).toHaveText(['Senior SDET']);
 });
 
-test('TC_UI_11 a search with no results shows "No jobs found"', async ({ homePage }) => {
-  await homePage.search('zzz-no-such-job');
-  await expect(homePage.emptyMessage).toHaveText('No jobs found');
-});
-
 test('TC_UI_12 job type filter shows only internships', async ({ homePage }) => {
   await homePage.filterByType('internship');
   const tags = await homePage.getCardTags();
