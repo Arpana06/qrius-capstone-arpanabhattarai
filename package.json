@@ -16,12 +16,19 @@
     "test:security-only": "npx playwright test tests/security",
     "test:a11y-only": "npx playwright test tests/accessibility"
   },
-  "keywords": ["qrius", "capstone", "playwright", "qa", "automation"],
+  "keywords": [
+    "qrius",
+    "capstone",
+    "playwright",
+    "qa",
+    "automation"
+  ],
   "author": "Arpana Bhattarai",
   "license": "MIT",
   "devDependencies": {
     "@axe-core/playwright": "^4.8.0",
     "@playwright/test": "^1.46.0",
+    "@types/k6": "^2.4.1",
     "@types/node": "^20.11.0",
     "@types/pg": "^8.11.0",
     "dotenv": "^16.3.1",

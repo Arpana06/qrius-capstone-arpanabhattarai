@@ -10,7 +10,7 @@ test('TC_UI_04 search with the Search button shows matching jobs', async ({ home
 });
 
 test('TC_UI_05 pressing Enter in the search box runs the search', async ({ homePage }) => {
-  test.info().annotations.push({ type: 'bug', description: 'BUG-xx: Enter key in search box does nothing' });
+  test.info().annotations.push({ type: 'bug', description: 'BUG-01: Enter key in search box does nothing' });
   await homePage.searchWithEnter('Senior SDET');
   await expect(homePage.jobTitles).toHaveText(['Senior SDET']);
 });
@@ -38,7 +38,7 @@ test('TC_UI_08 Next shows page 2 with different jobs; Prev disabled on page 1', 
 });
 
 test('TC_UI_09 changing a filter on page 2 goes back to page 1', async ({ homePage }) => {
-  test.info().annotations.push({ type: 'bug', description: 'BUG-xx: filter keeps page number, shows "No jobs found"' });
+  test.info().annotations.push({ type: 'bug', description: 'BUG-02: filter keeps page number, shows "No jobs found"' });
   await homePage.goToPage(2);
   await homePage.filterByCategory('DevOps');
   expect(await homePage.getTitles()).toContain('DevOps Intern');

@@ -64,7 +64,7 @@ test('TC_API_07 /auth/me returns my profile with a token, 401 without', async ({
 test('TC_API_08 register rejects an invalid email format', async ({ request }) => {
   test.info().annotations.push({ type: 'bug', description: 'BUG-05: no server-side email format validation' });
   const res = await request.post('/api/auth/register', {
-    data: { full_name: 'Bad email', email: `not-an-email-${uid()}`, password: 'Test@123', role: 'jobseeker' },
+    data: { full_name: 'Bad email', email: `test_arpana_not-an-email-${uid()}`, password: 'Test@123', role: 'jobseeker' },
   });
   expect(res.status()).toBe(400);
 });

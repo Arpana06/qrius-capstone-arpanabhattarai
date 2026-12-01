@@ -1,69 +1,25 @@
-Test	   :    TC_UI_10	  
-Bug ID     :   BUG-01
-Description: Enter key in search box does nothing
+# Bug Log – Dai Hire Me
 
+| Bug ID | Severity | Area | Title | Steps to reproduce | Expected | Actual | Found by |
+|---|---|---|---|---|---|---|---|
+| BUG-01 | Low | UI | Enter key in search box does nothing | Home → type "Senior SDET" → press Enter | List filters to Senior SDET | Nothing happens; only the Search button works | TC_UI_05 |
+| BUG-02 | Medium | UI | Changing a filter keeps the page number | Home → page 2 → Category = DevOps | Page 1 with "DevOps Intern" | "No jobs found" | TC_UI_09 |
+| BUG-03 | Medium | UI | Employer dashboard hides closed/draft jobs | Employer creates a closed job → Dashboard | Job listed with Edit/Delete | Only open jobs shown; can't reopen | TC_UI_14 |
+| BUG-04 | High | API/UI | Applications list broken for users with 0 applications | New user → GET /api/applications / open Dashboard | 200, empty list, total 0 | 500 error; "Could not load applications"; total is null for others | TC_UI_15, TC_API_19 |
+| BUG-05 | Low | API | Invalid email format accepted at registration | POST /api/auth/register with email "not-an-email" | 400 | 201, account created | TC_API_08 |
+| BUG-06 | Medium | API | Invalid input returns 500 instead of 400/404 | GET /api/jobs/abc | 400 or 404 | 500 Internal server error | TC_API_15 |
+| BUG-07 | Medium | DB | Email uniqueness is case-sensitive | Register test@x.com, then TEST@X.COM | 409 duplicate | Two separate accounts in users table | TC_DB_08 |
+| BUG-08 | Critical | Security | Hard-coded JWT secret – admin tokens can be forged | Sign {role:"admin"} with the secret in server.js → GET /api/users | 401/403 | 200 – full user list | TC_SEC_03 |
+| BUG-09 | High | Security | Employer can post jobs as another employer | POST /api/jobs with employer_id: 2 | Job owned by caller | Job saved under employer 2 | TC_SEC_09 |
+| BUG-10 | Medium | Security | Weak passwords accepted | Register with 123456 / password / aaaaaa | 400 – too weak | 201 – accepted | TC_SEC_04 |
+| BUG-11 | High | Security | Deactivated user's token still works | Admin deactivates user → user calls /api/auth/me | 403 | 200 – still has access | TC_SEC_05 |
+| BUG-12 | Medium | Security | Login reveals that an account is deactivated | Deactivate user → login with WRONG password | 401 generic error | 403 "Account is deactivated" | TC_SEC_06 |
+| BUG-13 | Medium | Security | Draft jobs visible to anyone | GET /api/jobs?status=draft (no login) | No drafts | Draft jobs listed | TC_SEC_11 |
+| BUG-14 | High | Security | Stored XSS in job title | Create job titled <img src=x onerror=...> → open home page | Shown as text | Code runs in visitor's browser | TC_SEC_12 |
+| BUG-15 | Medium | A11y | WCAG 2.1 AA violations | axe scan of home page | 0 violations | Contrast, missing labels | TC_A11Y_01, TC_A11Y_03, TC_A11Y_05 |
+| BUG-16 | Medium | A11y | Job cards can't be opened with the keyboard | Tab to a job card → press Enter | Details open | Nothing happens | TC_A11Y_04 |
+| BUG-17 | Low | A11y | Headings skip from h2 to h4 in job popup | Open any job → inspect headings | h2 → h3 | h2 → h4 | TC_A11Y_07 |
+| BUG-18 | Low | UI | Logged-in navbar wider than mobile screen | 375px width → log in as Ram | Menu fits | Page scrolls sideways | TC_UI_20 |
+| BUG-19 | Low | UI | Long unbroken job title breaks mobile layout | Job with a 60-character word → 375px home | Title wraps | Page scrolls sideways | TC_UI_21 |
 
-Test	   :    TC_UI_15  
-Bug ID     :   BUG-02
-Description: Changing a filter keeps the page number – "No jobs found"
-
-
-Test	   :    TC_UI_23	  
-Bug ID     :   BUG-03
-Description: Employer dashboard hides closed/draft jobs
-
-
-Test       :   TC_UI_24, TC_UI_25, TC_API_23, TC_API_24
-Bug ID     :   BUG-04
-Description: Dashboard fails for users with 0 applications
-             (GET /api/applications returns total: null, and 500 when the user has no applications)
-
-
-Test       :   TC_API_10
-Bug ID     :   BUG-05
-Description: Register accepts an invalid email format (e.g. "not-an-email" returns 201)
-
-
-Test       :   TC_API_18, TC_API_19
-Bug ID     :   BUG-06
-Description: Invalid input returns 500 Internal server error instead of 400/404
-             (GET /api/jobs/abc, POST /api/jobs with job_type "freelance")
-
-
-
-Bug	Severity	Why
-BUG-01	Low	there's a workaround (click Search)
-BUG-02	Medium	users wrongly think no jobs exist
-BUG-03	Medium	employers can't reopen or edit closed jobs
-BUG-04	High	every new user's dashboard is broken, and new employers can't post a job
-BUG-05	Low	data quality
-BUG-06	Medium	server errors instead of proper validation
-
-
-Test       :   TC_UI_20
-Bug ID     :   BUG-18
-Severity   :   Low
-Description:   Logged-in navigation bar is wider than a mobile screen
-Steps      :   1. Set screen to 375 x 667  2. Log in as ram@gmail.com  3. Open the home page
-Expected   :   Menu wraps or collapses; no sideways scrolling; Logout visible
-Actual     :   Page scrolls sideways; menu items run off the right edge
-Note       :   Checked with a normal user name and seed jobs only, so the cause is the navbar itself
-
-
-<!-- // http_req_failed................: 0.00%  0 out of 795
- HTTP
-    http_req_duration..............: avg=4.83ms min=1.75ms med=4.11ms max=120.17ms p(90)=5.45ms p(95)=5.88ms
-      { expected_response:true }...: avg=4.83ms min=1.75ms med=4.11ms max=120.17ms p(90)=5.45ms p(95)=5.88ms
-    http_req_failed................: 0.00%  0 out of 795
-    http_reqs......................: 795    31.033516/s
-
-
-
-
-HTTP(jobs load )
-    http_req_duration..............: avg=4.74ms min=2.63ms med=4.11ms max=107.1ms p(90)=4.79ms p(95)=5.06ms
-      { expected_response:true }...: avg=4.74ms min=2.63ms med=4.11ms max=107.1ms p(90)=4.79ms p(95)=5.06ms
-    http_req_failed................: 0.00%  0 out of 189
-    http_reqs......................: 189    8.965676/s
-  http_req_duration
-    ✓ 'p(95)<500' p(95)=5.06ms -->
+**Totals:** Critical 1 · High 4 · Medium 9 · Low 5 = **19 bugs**

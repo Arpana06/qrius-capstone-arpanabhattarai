@@ -12,16 +12,22 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: [['html', { outputFolder: 'test-results/html-report', open: 'never' }], ['list']],
-  use: {
+  reporter: [
+    ['html', { outputFolder: 'test-results/html-report', open: 'never' }],
+    ['json', { outputFile: 'test-results/results.json' }],
+    ['list'],
+  ],
+    use: {
     baseURL: BASE_URL,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
 
-   projects: [
+     projects: [
     { name: 'api', testMatch: /(api|db|security|performance)[\\/].*\.spec\.ts/ },
     { name: 'chromium', testMatch: /(ui|accessibility)[\\/].*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', testMatch: /(ui|accessibility)[\\/].*\.spec\.ts/, use: { ...devices['Desktop Firefox'] } },  ],
+    { name: 'firefox', testMatch: /(ui|accessibility)[\\/].*\.spec\.ts/, use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', testMatch: /(ui|accessibility)[\\/].*\.spec\.ts/, use: { ...devices['Desktop Safari'] } },
+  ],
 });
