@@ -77,7 +77,7 @@ test('TC_API_21 page 1 and page 2 return different jobs; a page past the end is 
 });
 });test('TC_API_22 paging through jobs never shows the same job twice', async ({ request, newEmployer }) => {
   test.info().annotations.push({ type: 'bug', description: 'BUG-20: unstable sort - pagination shows duplicate jobs and skips others' });
-  for (let i = 0; i < 15; i++) await createJob(request, newEmployer.token); // enough jobs to need several pages
+  for (let i = 0; i < 15; i++) await createJob(request, newEmployer.token); 
 
   const page1 = (await (await request.get('/api/jobs', { params: { sort: 'oldest', page: 1, limit: 5 } })).json()).jobs;
   const page2 = (await (await request.get('/api/jobs', { params: { sort: 'oldest', page: 2, limit: 5 } })).json()).jobs;

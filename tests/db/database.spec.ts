@@ -32,7 +32,7 @@ test('TC_DB_04 the database rejects an invalid role and job type (check constrai
   const badType = await queryError(
     "INSERT INTO jobs (title, company, location, job_type, category, description, requirements, employer_id) VALUES ('x','x','x','gig','x','x','x', 2)",
   );
-  expect(badRole).toBe('23514'); // check_violation
+  expect(badRole).toBe('23514'); 
   expect(badType).toBe('23514');
 });
 

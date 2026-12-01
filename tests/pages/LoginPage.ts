@@ -9,7 +9,7 @@ export class LoginPage extends BasePage {
   readonly signUpLink: Locator;
 
   constructor(page: Page) {
-    super(page);                       // gives us nav bar + toast from BasePage
+    super(page);                       
     this.heading = page.getByRole('heading', { name: 'Welcome Back' });
     this.emailInput = page.locator('#loginEmail');
     this.passwordInput = page.locator('#loginPassword');

@@ -3,9 +3,9 @@ import { check, sleep } from 'k6';
 
 export const options = {
   stages: [
-    { duration: '5s', target: 5 },   // ramp up to 5 users
-    { duration: '15s', target: 5 },  // stay at 5 users
-    { duration: '5s', target: 0 },   // ramp down
+    { duration: '5s', target: 5 },   
+    { duration: '15s', target: 5 },  
+    { duration: '5s', target: 0 },     
   ],
   thresholds: {
     http_req_duration: ['p(95)<1000'],

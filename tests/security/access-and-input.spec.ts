@@ -25,7 +25,7 @@ test('TC_SEC_09 an employer cannot create a job in another employer\'s name', as
   const res = await request.post('/api/jobs', { headers: auth(newEmployer.token), data: { ...jobData(), employer_id: 2 } });
   expect(res.status()).toBe(201);
   const { job } = await res.json();
-  expect(job.employer_id).toBe(newEmployer.id); // the app stores 2 (Sita) instead
+  expect(job.employer_id).toBe(newEmployer.id); 
 });
 
 test('TC_SEC_10 SQL injection in search is treated as plain text', async ({ request }) => {
@@ -34,7 +34,7 @@ test('TC_SEC_10 SQL injection in search is treated as plain text', async ({ requ
     expect(res.status()).toBe(200);
     expect((await res.json()).jobs).toEqual([]);
   }
-  expect((await request.get('/api/jobs')).status()).toBe(200); // jobs table still exists
+  expect((await request.get('/api/jobs')).status()).toBe(200); 
 });
 
 test('TC_SEC_11 draft jobs are not visible to visitors who are not logged in', async ({ request }) => {
@@ -50,7 +50,7 @@ test('TC_SEC_12 HTML in a job title does not run as code on the home page (XSS)'
 
   await homePage.open();
   await homePage.search(marker);
-  await page.waitForTimeout(1000); // give the injected code a chance to run
+  await page.waitForTimeout(1000); 
   const fired = await page.evaluate(() => (window as unknown as { xssFired?: boolean }).xssFired === true);
   expect(fired).toBe(false);
 });

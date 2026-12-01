@@ -12,7 +12,6 @@ export interface TestUser {
   role: string;
   company?: string;
   token: string;
-  /** what the app stores in localStorage */
   sessionUser: Record<string, unknown>;
 }
 

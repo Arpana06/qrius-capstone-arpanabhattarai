@@ -17,7 +17,7 @@ test.describe('mobile 375 x 667', () => {
 
     test('TC_UI_19 on mobile, search bar and job cards stack vertically without sideways scrolling', async ({ homePage }) => {
     await homePage.open();
-    await homePage.filterByCategory('Quality Assurance'); // only seed jobs, no long test-job names
+    await homePage.filterByCategory('Quality Assurance'); 
     await expect(homePage.searchBar).toHaveCSS('flex-direction', 'column');
     await expect(homePage.jobCards.first()).toHaveCSS('flex-direction', 'column');
     expect(await homePage.hasHorizontalScroll()).toBe(false);
@@ -25,9 +25,9 @@ test.describe('mobile 375 x 667', () => {
 
    test('TC_UI_20 on mobile, the logged-in menu fits the screen', async ({ request, loginAs, homePage }) => {
     test.info().annotations.push({ type: 'bug', description: 'BUG-18: navbar overflows sideways on mobile when logged in' });
-    const ram = await loginUser(request, 'ram@gmail.com', 'Test@123'); // normal-length name
+    const ram = await loginUser(request, 'ram@gmail.com', 'Test@123'); 
     await loginAs(ram);
-    await homePage.filterByCategory('Quality Assurance');              // only seed jobs
+    await homePage.filterByCategory('Quality Assurance');              
     expect(await homePage.hasHorizontalScroll()).toBe(false);
     await expect(homePage.navLogoutButton).toBeInViewport();
   });
