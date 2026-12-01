@@ -1,0 +1,76 @@
+Dai Hire Me
+Qrius QA Automation Capstone  
+Tester: Arpana Bhattarai     Repository: qrius-capstone-arpanabhattarai
+1. Summary
+I tested the Dai Hire Me job board with an automated Playwright + TypeScript test suite that uses the Page Object Model. The suite has 73 test cases across all six areas: UI, API, database, security, accessibility and performance, plus four k6 load-test scripts. The tests found 20 bugs: 1 critical, 4 high, 10 medium and 5 low.
+2. What was tested (scope)
+•	UI: login, register, logout, job search, filters, sorting, pagination, job details, apply for a job, jobseeker / employer / admin dashboards, form validation and mobile layout (375 px).
+•	API: register, login, profile; jobs create, read, update and delete; applications create, read and update; admin users; filters, sorting, pagination; error codes 400, 401, 403, 404 and 409.
+•	Database: data saved correctly after UI and API actions, password hashing, unique and check constraints, cascade delete, and each employer seeing only their own data.
+•	Security: missing, fake, tampered, expired and forged tokens; role checks; one employer changing another's job; SQL injection; stored XSS; weak passwords; deactivated accounts.
+•	Accessibility: axe-core scans (WCAG 2.1 A and AA), form labels, colour contrast, keyboard use, ARIA roles and heading order.
+•	Performance: Playwright response-time checks, and k6 load, spike, login and multi-scenario tests with a documented baseline.
+Not in scope: production servers, HTTPS, email, and file uploads (the app has no upload feature).
+3. Test environment
+Item	Details
+Application	Dai Hire Me 1.0.0 at http://localhost:3000
+Database	PostgreSQL, database dai_hire_me, reset with seed data before the final run
+Test framework	Playwright + TypeScript (strict mode), Page Object Model, custom fixtures
+Browsers	Chromium, Firefox and WebKit; mobile view 375 x 667
+Other tools	@axe-core/playwright (accessibility), pg (database), k6 (load testing)
+Test data	All created users and jobs start with "test_arpana_" so parallel tests do not clash
+4. Test counts per dimension
+Dimension	Test cases	Passed	Failed (bugs)	Runs in
+UI	21	15	6	Chromium, Firefox, WebKit
+API	22	18	4	API project (no browser)
+Database	9	8	1	API project
+Security	13	6	7	API project
+Accessibility	7	2	5	Chromium, Firefox, WebKit
+Performance	3 + 4 k6 scripts	3	0	API project + k6
+Total	73	50	23	
+5. Bugs found
+ID	Severity	Area	Title	Found by
+BUG-01	Low	UI	Pressing Enter in the search box does nothing	TC_UI_05
+BUG-02	Medium	UI	Changing a filter keeps the page number, so "No jobs found" is shown	TC_UI_09
+BUG-03	Medium	UI	Employer dashboard hides closed and draft jobs	TC_UI_14
+BUG-04	High	API / UI	Applications list fails for users with 0 applications (500); total is null	TC_UI_15, TC_API_19
+BUG-05	Low	API	Invalid email format accepted at registration	TC_API_08
+BUG-06	Medium	API	Invalid input returns 500 instead of 400/404	TC_API_15
+BUG-07	Medium	Database	Email uniqueness is case-sensitive (duplicate accounts)	TC_DB_08
+BUG-08	Critical	Security	Hard-coded JWT secret lets anyone forge an admin token	TC_SEC_03
+BUG-09	High	Security	Employer can create jobs in another employer's name (employer_id)	TC_SEC_09
+BUG-10	Medium	Security	Weak passwords (123456, password) are accepted	TC_SEC_04
+BUG-11	High	Security	Deactivated user's token keeps working	TC_SEC_05
+BUG-12	Medium	Security	Login reveals that an account is deactivated without the right password	TC_SEC_06
+BUG-13	Medium	Security	Draft jobs are visible to anyone (?status=draft)	TC_SEC_11
+BUG-14	High	Security	Stored XSS: code in a job title runs in visitors' browsers	TC_SEC_12
+BUG-15	Medium	Accessibility	WCAG 2.1 AA violations: colour contrast, missing labels	TC_A11Y_01, 03, 05
+BUG-16	Medium	Accessibility	Job cards cannot be opened with the keyboard	TC_A11Y_04
+BUG-17	Low	Accessibility	Headings in the job popup skip from h2 to h4	TC_A11Y_07
+BUG-18	Low	UI	Logged-in menu is wider than a mobile screen	TC_UI_20
+BUG-19	Low	UI	A long word in a job title breaks the mobile layout	TC_UI_21
+BUG-20	Medium	API / UI	Pagination shows the same job twice and skips others (unstable sort)	TC_API_22
+Totals: Critical 1  ·  High 4  ·  Medium 10  ·  Low 5  =  20 bugs
+Most important bugs
+•	BUG-08 (Critical) – forged admin tokens. The server falls back to a fixed secret written in server.js. Anyone who knows it can create an admin token and see or change every account. Fix: require a strong JWT_SECRET and refuse to start without it.
+•	BUG-14 (High) – stored XSS. Job titles are shown as HTML, so code in a title runs in every visitor's browser. Because the login token is stored in localStorage, this can lead to account takeover. Fix: display text safely (textContent) and validate input on the server.
+•	BUG-09 (High) – posting as another employer. POST /api/jobs uses employer_id from the request instead of the logged-in user. Fix: always use the logged-in user's id.
+•	BUG-11 (High) – deactivation does not work. A deactivated user can keep using the app with their old token for up to 24 hours. Fix: check is_active on every request.
+•	BUG-04 (High) – broken dashboard for new users. GET /api/applications returns 500 when a user has no applications, so new jobseekers see "Could not load applications" and new employers cannot open their dashboard or post their first job.
+6. Performance baseline
+k6 test	Load	Target	Result	Errors
+Jobs load (GET /api/jobs)	10 users, 30 s	p95 < 500 ms	p95 = 5.76 ms ✓	0%
+Jobs spike (GET /api/jobs)	5 → 50 users	p99 < 2000 ms	p99 = 11.41 ms ✓	0%
+Login load (POST /api/auth/login)	5 users, 25 s	p95 < 1000 ms	p95 = 151.12 ms ✓	0%
+Multi: browse jobs	10 users	p95 < 500 ms	p95 = 9.15 ms ✓	0%
+Multi: login	2 logins / s	p95 < 1000 ms	p95 = 141.16 ms ✓	0%
+Multi: employer dashboard	1 → 5 users	p95 < 1000 ms	p95 = 9.35 ms ✓	0%
+Multi: homepage stats	20 users	p95 < 300 ms	p95 = 17.17 ms ✓	0%
+7. How to run the suite
+1.	Start PostgreSQL. In the dai-hire-me folder set DATABASE_URL, then run npm run db:setup and npm start.
+2.	In the repo run npm install and npx playwright install.
+3.	Copy .env.example to .env and set $env:DATABASE_URL="postgresql://postgres:password@localhost:5432/dai_hire_me"
+4.	Run all tests: npx playwright test.
+5.	Open the report: npx playwright show-report test-results/html-report.
+6.	Load tests : k6 run tests/performance/k6-multi-scenario.ts.
+7.	Update the test case list: node scripts/export-test-cases.ts.
