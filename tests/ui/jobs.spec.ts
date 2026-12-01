@@ -28,13 +28,13 @@ test('TC_UI_07 sort by salary high to low orders the cards', async ({ homePage }
   expect(salaries).toEqual([...salaries].sort((a, b) => b - a));
 });
 
-test('TC_UI_08 Next shows page 2 with different jobs; Prev disabled on page 1', async ({ homePage }) => {
+test('TC_UI_08 pagination: Prev disabled on page 1, Next goes to page 2', async ({ homePage }) => {
+  await expect(homePage.activePage).toHaveText('1');
   await expect(homePage.prevButton).toBeDisabled();
-  const page1 = await homePage.getTitles();
   await homePage.goToNextPage();
   await expect(homePage.activePage).toHaveText('2');
-  const page2 = await homePage.getTitles();
-  expect(page2.some((t) => page1.includes(t))).toBe(false);
+  await expect(homePage.prevButton).toBeEnabled();
+  await expect(homePage.jobCards.first()).toBeVisible();
 });
 
 test('TC_UI_09 changing a filter on page 2 goes back to page 1', async ({ homePage }) => {

@@ -21,5 +21,6 @@
 | BUG-17 | Low | A11y | Headings skip from h2 to h4 in job popup | Open any job → inspect headings | h2 → h3 | h2 → h4 | TC_A11Y_07 |
 | BUG-18 | Low | UI | Logged-in navbar wider than mobile screen | 375px width → log in as Ram | Menu fits | Page scrolls sideways | TC_UI_20 |
 | BUG-19 | Low | UI | Long unbroken job title breaks mobile layout | Job with a 60-character word → 375px home | Title wraps | Page scrolls sideways | TC_UI_21 |
+| BUG-20 | Medium | API/UI | Pagination shows duplicate jobs and skips others | Sort "oldest" → page 1 and page 2 (seed data + 15 jobs) | Every job appears exactly once | Job 4 on both pages; job 6 never shown (seed jobs share one created_at; ORDER BY has no tiebreaker) | TC_API_22 |
 
-**Totals:** Critical 1 · High 4 · Medium 9 · Low 5 = **19 bugs**
+**Totals:** Critical 1 · High 4 · Medium 10 · Low 5 = **20 bugs**

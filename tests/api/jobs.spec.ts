@@ -75,4 +75,14 @@ test('TC_API_21 page 1 and page 2 return different jobs; a page past the end is 
   const beyond = (await (await request.get('/api/jobs', { params: { page: 999, limit: 3 } })).json()).jobs;
   expect(beyond).toEqual([]);
 });
+});test('TC_API_22 paging through jobs never shows the same job twice', async ({ request, newEmployer }) => {
+  test.info().annotations.push({ type: 'bug', description: 'BUG-20: unstable sort - pagination shows duplicate jobs and skips others' });
+  for (let i = 0; i < 15; i++) await createJob(request, newEmployer.token); // enough jobs to need several pages
+
+  const page1 = (await (await request.get('/api/jobs', { params: { sort: 'oldest', page: 1, limit: 5 } })).json()).jobs;
+  const page2 = (await (await request.get('/api/jobs', { params: { sort: 'oldest', page: 2, limit: 5 } })).json()).jobs;
+  const ids1 = page1.map((j: { id: number }) => j.id);
+  const ids2 = page2.map((j: { id: number }) => j.id);
+  const duplicates = ids2.filter((id: number) => ids1.includes(id));
+  expect(duplicates, `page 1: ${ids1.join(',')} | page 2: ${ids2.join(',')}`).toEqual([]);
 });
